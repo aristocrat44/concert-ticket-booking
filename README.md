@@ -1,6 +1,11 @@
 # concert-ticket-booking
 
-TechKraft Assignment
+## TechKraft Assignment
+
+### Architecture Summary
+
+- I took Brixton Academy concert venue as reference and made architecture decision accordingly. The total seating capacity is true but the tiers are just an assumption.
+- Max 12 tickets per tier order and all prices are in USD stored in cents to avoid rounding issue.
 
 ## Techstack (Monolithic)
 
@@ -40,3 +45,9 @@ Check API health at http://localhost:3000/api/health
 AND
 
 - **Local: http://localhost:5173/** in frontend terminal
+
+then create the table and add the 3 ticket types:
+
+```bash
+psql ticket_booking_db -f backend/src/schema.sql
+```

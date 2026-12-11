@@ -16,6 +16,21 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 
+// get all ticket tiers
+app.get("/api/tiers", async (_req, res) => {
+  try {
+    const result = await query(
+      `SELECT *
+       FROM ticket_tiers
+       ORDER BY price_cents DESC`,
+    );
+    res.json(result.rows);
+  } catch (error) {
+    console.error("Failed to fetch ticket tiers:", error);
+    res.status(500).json({ error: "Could not get ticket tiers" });
+  }
+});
+
 const PORT = Number(process.env.PORT ?? 3000);
 
 await connectDB();
